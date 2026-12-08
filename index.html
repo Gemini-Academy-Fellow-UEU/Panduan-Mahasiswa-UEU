@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Informasi & Ujian Mahasiswa - Universitas Esa Unggul</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter (Sesuai gaya modern/bersih pada referensi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ueu: {
+                            blue: '#0066B2',      // Biru Utama UEU (seperti header & hero)
+                            dark: '#004A82',      // Biru Gelap Hover/Gradient
+                            light: '#EBF5FF',     // Biru Muda Background Aksen
+                            orange: '#F37021',    // Oranye Khas Logo UEU
+                            orangeHover: '#D95D14',
+                            text: '#1E293B',      // Slate gelap untuk keterbacaan
+                            muted: '#64748B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-ueu-text antialiased flex flex-col min-h-screen selection:bg-ueu-blue selection:text-white">
+
+    <!-- ==================== HEADER / NAVBAR (Meniru style cdc.esaunggul.ac.id) ==================== -->
+    <header class="bg-white sticky top-0 z-50 border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand / Logo Area -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                    <!-- Logo Resmi UEU dari URL dengan fallback aman -->
+                    <div class="w-12 h-12 rounded-xl bg-white border border-slate-100 shadow-sm flex items-center justify-center p-1 overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+                        <img src="https://www.esaunggul.ac.id/wp-content/uploads/2026/08/Logo-UEU-PBA-BARU-R-Potrait-fb.jpg" 
+                             alt="Logo Universitas Esa Unggul" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/0066B2/FFFFFF?text=UEU';"
+                             class="w-full h-full object-contain">
+                    </div>
+                    
+                    <div class="h-9 w-[1.5px] bg-slate-200 hidden sm:block"></div>
+                    
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-ueu-blue text-base sm:text-lg leading-tight tracking-tight">
+                            Gemini Academy Fellow
+                        </span>
+                        <span class="font-heading font-bold text-ueu-blue/90 text-xs sm:text-sm leading-tight">
+                            Universitas Esa Unggul
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7 text-[15px] font-medium">
+                    <a href="#beranda" class="text-ueu-blue font-bold transition-colors">Beranda</a>
+                    <a href="#layanan" class="text-slate-700 hover:text-ueu-blue transition-colors flex items-center gap-1">
+                        Akses Utama <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
+                    </a>
+                    <a href="#panduan" class="text-slate-700 hover:text-ueu-blue transition-colors flex items-center gap-1">
+                        Panduan <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
+                    </a>
+                    <a href="#bantuan" class="text-slate-700 hover:text-ueu-blue transition-colors">Bantuan</a>
+                    <a href="https://s.id/Gemini-UEU" target="_blank" rel="noopener noreferrer" 
+                       class="ml-2 bg-ueu-blue hover:bg-ueu-dark text-white font-semibold px-4 py-2.5 rounded-lg transition-all shadow-sm hover:shadow flex items-center gap-2 text-sm">
+                        <span>Portal Ujian</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-lg text-slate-700 hover:text-ueu-blue hover:bg-slate-100 focus:outline-none transition-colors">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-lg text-ueu-blue font-bold bg-ueu-light/60">Beranda</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-ueu-blue">Akses Utama</a>
+            <a href="#panduan" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-ueu-blue">Panduan & Tutorial</a>
+            <a href="#bantuan" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-700 font-medium hover:bg-slate-50 hover:text-ueu-blue">Pusat Bantuan</a>
+            <div class="pt-2">
+                <a href="https://s.id/Gemini-UEU" target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-ueu-blue text-white font-semibold px-4 py-3 rounded-xl shadow-sm">
+                    <span>Masuk Portal Peserta</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER (Nuansa Biru Korporat & Aksen Arsitektur seperti referensi) ==================== -->
+    <section id="beranda" class="relative bg-gradient-to-br from-[#00589C] via-[#0066B2] to-[#00447A] text-white overflow-hidden">
+        <!-- Dekorasi Geometri Gedung Abstrak (Meniru background gedung biru pada referensi) -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none overflow-hidden">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1200 400" preserveAspectRatio="none">
+                <polygon points="650,400 850,60 1150,180 1200,400" fill="#ffffff"/>
+                <polygon points="850,60 850,400 1150,180" fill="#002B4D"/>
+                <line x1="720" y1="280" x2="1080" y2="150" stroke="#ffffff" stroke-width="2"/>
+                <line x1="760" y1="210" x2="1020" y2="120" stroke="#ffffff" stroke-width="2"/>
+                <line x1="800" y1="140" x2="960" y2="90" stroke="#ffffff" stroke-width="2"/>
+                <line x1="850" y1="60" x2="850" y2="400" stroke="#ffffff" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-medium mb-5">
+                    <span class="w-2 h-2 rounded-full bg-ueu-orange animate-pulse"></span>
+                    <span>Yuk Ikuti Sertifikasi Resmi Gemini! • Universitas Esa Unggul</span>
+                </div>
+
+                <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                    Informasi Pendaftaran & Ujian Gemini Certified University Student
+                </h1>
+
+                <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                    Akses cepat menuju portal resmi peserta ujian, panduan video tutorial langkah demi langkah, serta dokumen panduan tertulis resmi dalam satu halaman yang mudah diakses dari perangkat apa pun.
+                </p>
+
+                <!-- Tombol Aksi Cepat di Hero -->
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                    <a href="https://s.id/Gemini-UEU" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 bg-ueu-orange hover:bg-ueu-orangeHover text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-black/15 transition-all transform hover:-translate-y-0.5 text-center">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Buka Portal Pendaftaran & Ujian</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#layanan"
+                       class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-xl backdrop-blur-sm transition-all text-center">
+                        <span>Lihat Semua Panduan</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KARTU AKSES UTAMA (3 TAUTAN INTI) ==================== -->
+    <main id="layanan" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full">
+        
+        <!-- Judul Bagian -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
+            <div>
+                <span class="text-ueu-orange font-bold text-xs sm:text-sm uppercase tracking-wider">Tautan Resmi Mahasiswa</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                    Akses Portal & Materi Panduan
+                </h2>
+            </div>
+            <p class="text-sm text-ueu-muted max-w-md">
+                Pilih layanan di bawah ini. Anda juga dapat menyalin tautan langsung untuk dibagikan kepada rekan mahasiswa.
+            </p>
+        </div>
+
+        <!-- Grid 3 Kartu Utama (Responsif: 1 kolom di HP, 3 kolom di Desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            
+            <!-- KARTU 1: Pendaftaran & Ujian Mahasiswa -->
+            <div class="bg-white rounded-2xl border-2 border-ueu-blue/20 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group relative">
+                <!-- Garis Aksen Atas -->
+                <div class="h-1.5 w-full bg-ueu-blue"></div>
+                
+                <div class="p-6 sm:p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-ueu-light text-ueu-blue flex items-center justify-center text-2xl group-hover:bg-ueu-blue group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-laptop-file"></i>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-ueu-blue border border-blue-100">
+                            Utama
+                        </span>
+                    </div>
+
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-2 group-hover:text-ueu-blue transition-colors">
+                        Pendaftaran & Ujian Mahasiswa
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Portal resmi peserta mahasiswa untuk melakukan proses registrasi, verifikasi akun, dan pelaksanaan ujian secara daring.
+                    </p>
+
+                    <!-- Info Link Box -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 mb-6">
+                        <span class="text-xs font-mono text-slate-600 truncate">https://s.id/Gemini-UEU</span>
+                        <button onclick="copyLink('https://s.id/Gemini-UEU', 'Tautan Portal Ujian')" 
+                                title="Salin Tautan"
+                                class="text-slate-400 hover:text-ueu-blue p-1.5 rounded-lg hover:bg-white transition-colors shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-6 sm:px-7 pb-6 sm:pb-7 pt-0">
+                    <a href="https://s.id/Gemini-UEU" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-ueu-blue hover:bg-ueu-dark text-white font-semibold py-3.5 px-5 rounded-xl transition-colors shadow-sm">
+                        <span>Buka Portal Resmi</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- KARTU 2: Panduan Video (YouTube) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                <!-- Garis Aksen Atas -->
+                <div class="h-1.5 w-full bg-red-600"></div>
+
+                <div class="p-6 sm:p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl group-hover:bg-red-600 group-hover:text-white transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-red-700 border border-red-100">
+                            Video Tutorial
+                        </span>
+                    </div>
+
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-2 group-hover:text-red-600 transition-colors">
+                        Panduan Video (YouTube)
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Playlist tutorial visual langkah demi langkah untuk memandu mahasiswa memahami alur sistem dari awal hingga selesai.
+                    </p>
+
+                    <!-- Info Link Box -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 mb-6">
+                        <span class="text-xs font-mono text-slate-600 truncate">youtube.com/playlist?list=PLCd0MLd1ge1E</span>
+                        <button onclick="copyLink('https://www.youtube.com/playlist?list=PLCd0MLd1ge1E', 'Tautan Playlist YouTube')" 
+                                title="Salin Tautan"
+                                class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-white transition-colors shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-6 sm:px-7 pb-6 sm:pb-7 pt-0">
+                    <a href="https://www.youtube.com/playlist?list=PLCd0MLd1ge1E" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-red-600 text-white font-semibold py-3.5 px-5 rounded-xl transition-colors shadow-sm">
+                        <i class="fa-solid fa-play text-xs"></i>
+                        <span>Tonton Playlist Video</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- KARTU 3: Panduan PDF -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                <!-- Garis Aksen Atas -->
+                <div class="h-1.5 w-full bg-ueu-orange"></div>
+
+                <div class="p-6 sm:p-7">
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-orange-50 text-ueu-orange flex items-center justify-center text-2xl group-hover:bg-ueu-orange group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-100">
+                            Dokumen Resmi
+                        </span>
+                    </div>
+
+                    <h3 class="font-heading text-xl font-bold text-slate-900 mb-2 group-hover:text-ueu-orange transition-colors">
+                        Panduan PDF
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        Dokumen panduan tertulis resmi peserta mahasiswa berisi syarat, ketentuan teknis, dan petunjuk penggunaan sistem.
+                    </p>
+
+                    <!-- Info Link Box -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 mb-6">
+                        <span class="text-xs font-mono text-slate-600 truncate">drive.google.com/file/d/15N7pjEPTv...</span>
+                        <button onclick="copyLink('https://drive.google.com/file/d/15N7pjEPTvCZhcQJSztFXZ-DNegQC7PLu/view', 'Tautan Dokumen PDF')" 
+                                title="Salin Tautan"
+                                class="text-slate-400 hover:text-ueu-orange p-1.5 rounded-lg hover:bg-white transition-colors shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-6 sm:px-7 pb-6 sm:pb-7 pt-0">
+                    <a href="https://drive.google.com/file/d/15N7pjEPTvCZhcQJSztFXZ-DNegQC7PLu/view" target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-ueu-orange hover:bg-ueu-orangeHover text-white font-semibold py-3.5 px-5 rounded-xl transition-colors shadow-sm">
+                        <i class="fa-solid fa-book-open text-xs"></i>
+                        <span>Baca Panduan PDF</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== ALUR SINGKAT PENGGUNAAN ==================== -->
+        <section id="panduan" class="mt-14 sm:mt-20 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-10 shadow-sm">
+            <div class="max-w-2xl mb-8">
+                <span class="text-ueu-blue font-bold text-xs uppercase tracking-wider">Alur Cepat</span>
+                <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                    Langkah Persiapan Peserta Mahasiswa
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    Ikuti tiga tahapan sederhana berikut agar proses pendaftaran dan ujian berjalan lancar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="w-9 h-9 rounded-full bg-ueu-blue text-white font-heading font-bold flex items-center justify-center shrink-0 text-sm">
+                        1
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-900 text-base">Pelajari Panduan PDF</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Unduh atau baca dokumen panduan tertulis resmi untuk memastikan perangkat dan akun Anda memenuhi persyaratan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="w-9 h-9 rounded-full bg-ueu-blue text-white font-heading font-bold flex items-center justify-center shrink-0 text-sm">
+                        2
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-900 text-base">Simak Tutorial Video</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Tonton playlist YouTube langkah demi langkah untuk melihat simulasi penggunaan portal secara langsung.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="w-9 h-9 rounded-full bg-ueu-orange text-white font-heading font-bold flex items-center justify-center shrink-0 text-sm">
+                        3
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-900 text-base">Akses Portal Peserta</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Masuk ke tautan <strong>s.id/Gemini-UEU</strong> untuk menyelesaikan pendaftaran dan mengikuti sesi ujian.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CATATAN BANTUAN ==================== -->
+        <section id="bantuan" class="mt-8 bg-ueu-light/70 border border-ueu-blue/20 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-ueu-blue text-white flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-slate-900 text-base">Tips Akses di Gawai (Smartphone / Tablet / Laptop)</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                        Disarankan menggunakan browser Google Chrome atau Safari versi terbaru serta koneksi internet yang stabil saat mengakses portal ujian.
+                    </p>
+                </div>
+            </div>
+            <button onclick="copyAllLinks()" 
+                    class="w-full sm:w-auto shrink-0 bg-white hover:bg-slate-50 text-ueu-blue border border-ueu-blue/30 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Salin Semua Info</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center p-1 overflow-hidden shrink-0">
+                        <img src="https://www.esaunggul.ac.id/wp-content/uploads/2026/08/Logo-UEU-PBA-BARU-R-Potrait-fb.jpg" 
+                             alt="Logo Universitas Esa Unggul" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/0066B2/FFFFFF?text=UEU';"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <p class="font-heading font-bold text-white text-base">Gemini Academy Fellow</p>
+                        <p class="text-xs text-slate-400">Universitas Esa Unggul</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-5 text-sm">
+                    <a href="https://s.id/Gemini-UEU" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Portal Ujian</a>
+                    <a href="https://www.youtube.com/playlist?list=PLCd0MLd1ge1E" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Panduan YouTube</a>
+                    <a href="https://drive.google.com/file/d/15N7pjEPTvCZhcQJSztFXZ-DNegQC7PLu/view" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Panduan PDF</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-2">
+                <p>&copy; 2026 Universitas Esa Unggul. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Dioptimalkan untuk seluruh perangkat mobile & desktop.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== NOTIFIKASI TOAST (Pengganti alert) ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-md mx-auto sm:mx-0">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-sm"></i>
+            </div>
+            <span id="toast-message" class="text-sm font-medium">Tautan berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIVITAS ==================== -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu mobile otomatis saat link diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Fungsi menampilkan notifikasi Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Fungsi salin tautan tunggal (aman untuk iframe/mobile)
+        function copyLink(url, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin!`);
+            } catch (err) {
+                showToast('Gagal menyalin tautan.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Fungsi salin seluruh ringkasan informasi untuk dibagikan ke grup WA/kelas
+        function copyAllLinks() {
+            const summaryText = 
+`📌 *PORTAL INFORMASI MAHASISWA UEU*
+
+1️⃣ *Pendaftaran & Ujian Mahasiswa*
+Portal resmi peserta mahasiswa:
+https://s.id/Gemini-UEU
+
+2️⃣ *Panduan Video (YouTube)*
+Playlist tutorial langkah demi langkah:
+https://www.youtube.com/playlist?list=PLCd0MLd1ge1E
+
+3️⃣ *Panduan PDF*
+Dokumen panduan tertulis resmi peserta mahasiswa:
+https://drive.google.com/file/d/15N7pjEPTvCZhcQJSztFXZ-DNegQC7PLu/view`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = summaryText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Seluruh informasi & tautan berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
